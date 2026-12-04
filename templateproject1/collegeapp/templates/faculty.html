@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Details</title>
+</head>
+
+<body>
+
+    <h1>Our Faculty Members</h1>
+
+    <table border="1">
+
+        <tr>
+            <th>Faculty Name</th>
+            <th>Subject</th>
+        </tr>
+
+        {% for f in faculty %}
+
+        <tr>
+            <td>{{ f.name }}</td>
+            <td>{{ f.subject }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

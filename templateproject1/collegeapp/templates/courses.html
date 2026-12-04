@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Courses</title>
+</head>
+
+<body>
+
+    <h1>Available Courses</h1>
+
+    <ul>
+
+        {% for c in courses %}
+
+            <li>{{ c }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
