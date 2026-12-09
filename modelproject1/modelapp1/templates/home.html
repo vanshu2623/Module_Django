@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+
+    <style>
+        body {
+            background-color: #eaf2f8;
+            font-family: Arial;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #aaa;
+        }
+
+        h1 {
+            color: #21618c;
+        }
+
+        a {
+            display: block;
+            padding: 12px;
+            margin: 15px;
+            background: #2874a6;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background: #154360;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Management System</h1>
+
+    <p>Welcome to Student Registration</p>
+
+    <a href="{% url 'addstudent' %}">Add Student</a>
+
+    <a href="{% url 'student_list' %}">View Student List</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+
+    <style>
+        body {
+            background-color: #eaf2f8;
+            font-family: Arial;
+            padding: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #21618c;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #2874a6;
+            color: white;
+        }
+
+        button {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background: #2874a6;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Student List</h2>
+
+<table>
+
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>City</th>
+        <th>Course</th>
+        <th>Action</th>
+    </tr>
+
+    {% for student in students %}
+
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.mobile }}</td>
+        <td>{{ student.city }}</td>
+        <td>{{ student.course }}</td>
+
+        <td>
+            <form method="POST" action="{% url 'delete_student' student.id %}">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="6">No Students Found</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<a href="{% url 'addstudent' %}">Add New Student</a>
+
+<a href="{% url 'home' %}">Home</a>
+
+</body>
+</html>
